@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import { ArrowRight, ChevronDown, ChevronLeft, ChevronRight, CircleUserRound, Instagram, LogOut, MapPin, Menu, MessageCircle, Minus, MoveDown, MoveUp, PackageOpen, Plus, Save, Settings2, ShoppingBag, Sparkles, Trash2, Upload, X } from 'lucide-react'
 import { adminAuth, hasSupabase, supabase } from './lib/supabase'
