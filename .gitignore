@@ -1,0 +1,59 @@
+# Environment variables & secrets (Wajib agar API key tidak bocor)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# AI Agents & Local CLI Configs
+.claude/
+.codex/
+.cursor/
+
+# Dependencies
+node_modules/
+vendor/
+.pnp
+.pnp.js
+
+# Build outputs
+dist/
+build/
+out/
+.next/
+.nuxt/
+.output/
+target/
+*.jar
+*.war
+
+# Logs & Debug
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Cache & Temp
+.cache/
+.temp/
+.tmp/
+*.tsbuildinfo
+.eslintcache
+
+# IDE & Editors
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# OS generated files
+.DS_Store
+Thumbs.db
+Desktop.ini

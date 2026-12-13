@@ -1,0 +1,22 @@
+export const fallbackSite = {
+  id: '00000000-0000-0000-0000-000000000001',
+  whatsapp_number: '628123456789',
+  whatsapp_custom_message: 'Hi Maisie! I would like to ask about today’s bakes.',
+  address: 'Jl. Kemang Raya No. 12, Jakarta Selatan',
+  maps_url: 'https://maps.google.com/?q=Kemang+Raya+Jakarta',
+  opening_hours: {
+    monday: { open: '08:00', close: '16:00' },
+    tuesday: { open: '08:00', close: '16:00' },
+    wednesday: { open: '08:00', close: '16:00' },
+    thursday: { open: '08:00', close: '16:00' },
+    friday: { open: '08:00', close: '16:00' },
+    saturday: { open: '08:00', close: '16:00' },
+    sunday: { open: '08:00', close: '14:00' },
+  },
+  instagram_url: 'https://instagram.com/',
+  hero_headline: 'A little joy,\nbaked daily.',
+  hero_subtext: 'Small-batch bread, pastries, and cakes made slowly in the heart of Jakarta. Come early, stay awhile.',
+  hero_image_url: 'https://images.unsplash.com/photo-1517433670267-08bbd4be890f?auto=format&fit=crop&w=1600&q=90',
+  about_title: 'We bake for the in-between moments.',
+  about_text: 'Maisie started with a borrowed oven and a belief that the best things are worth taking your time over. Today, we still mix, fold, proof, and bake in small batches — so every loaf and pastry gets the attention it deserves.',
+}
