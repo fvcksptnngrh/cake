@@ -36,58 +36,88 @@ function App() {
 function PublicSite() {
   const { products, gallery, site, loading } = usePublicData()
   const [mobileOpen, setMobileOpen] = useState(false)
+  const [language, setLanguage] = useState('id')
   const featured = products.filter((product) => product.is_available !== false && product.is_featured).slice(0, 3)
   const menu = products.filter((product) => product.is_available !== false)
   const heroImage = site.hero_image_url || fallbackSite.hero_image_url
   const waUrl = createWhatsAppUrl(site.whatsapp_number, site.whatsapp_custom_message)
+  const customCakeUrl = createWhatsAppUrl(site.whatsapp_number, language === 'id'
+    ? 'Halo Maisie! Saya ingin konsultasi custom cake untuk acara saya.'
+    : 'Hi Maisie! I would like to enquire about a custom cake for my celebration.')
+  const copy = language === 'id' ? {
+    navMenu: 'Menu harian', navCustom: 'Custom cake', navStory: 'Cerita kami', navVisit: 'Lokasi', navOrder: 'Pesan sekarang',
+    heroEyebrow: 'Toko kue kecil, momen besar', heroHeadline: 'Kebahagiaan,\ndipanggang setiap hari.', heroSubtext: 'Roti, pastry, dan cake dibuat dalam batch kecil di Jakarta. Untuk hadiah kecil, sarapan pelan, dan perayaan besar.',
+    heroPrimary: 'Lihat menu', heroSecondary: 'Chat untuk pesan', heroSticker: <>Dibuat<br /><em>dengan cinta</em></>, heroCaption: 'Hangat dari oven, siap dibagikan',
+    marquee: ['DIBUAT DENGAN TANGAN', 'UNTUK SETIAP PERAYAAN', 'JAKARTA'],
+    menuEyebrow: 'Dari oven hari ini', menuTitle: <>Favorit<br /><em>di meja.</em></>, menuText: 'Menu kami berubah mengikuti musim, pasar, dan ide manis yang muncul sejak pagi.', menuLink: 'Tanya yang fresh hari ini', productTag: 'Pilihan Maisie', productOrder: 'Pesan ini',
+    customEyebrow: 'Maisie custom cake studio', customTitle: <>Kue ulang tahun<br /><em>punya cerita.</em></>, customText: 'Mulai dari warna, rasa, sampai detail kecil di atasnya. Ceritakan momenmu, kami bantu mengubahnya menjadi cake yang terasa personal.', customCta: 'Konsultasi custom cake', customNote: 'Pesan minimal 3 hari sebelumnya', customSteps: ['Pilih ukuran & rasa', 'Kirim inspirasi', 'Rayakan dengan manis'], customBadge: 'Made for your moment',
+    storyEyebrow: 'Dibuat dengan sabar', storyTitle: 'Kami memanggang untuk momen di antaranya.', storyText: 'Maisie dimulai dari oven pinjaman dan keyakinan bahwa hal baik layak dibuat pelan-pelan. Sampai hari ini, kami masih mencampur, melipat, memproof, dan memanggang dalam batch kecil.',
+    visitEyebrow: 'Mampir sebentar', visitTitle: <>Temui kami<br /><em>di lingkunganmu.</em></>, visitOpen: 'Buka untuk pagi yang baik', directions: 'Lihat arah', reserve: 'Pesan satu kotak', footer: 'Dibuat pelan, dibagikan dengan senang.', footerOrder: 'WhatsApp kami', languageLabel: 'Bahasa'
+  } : {
+    navMenu: 'Daily menu', navCustom: 'Custom cakes', navStory: 'Our story', navVisit: 'Visit us', navOrder: 'Order now',
+    heroEyebrow: 'Small bakery, big moments', heroHeadline: site.hero_headline || fallbackSite.hero_headline, heroSubtext: site.hero_subtext || fallbackSite.hero_subtext,
+    heroPrimary: "See what's baking", heroSecondary: 'Chat to order', heroSticker: <>Made<br /><em>with love</em></>, heroCaption: 'Warm from the oven, ready to share',
+    marquee: ['MADE BY HAND', 'MADE FOR EVERY CELEBRATION', 'JAKARTA'],
+    menuEyebrow: 'Fresh from the oven', menuTitle: <>The good stuff<br /><em>on the counter.</em></>, menuText: 'Our menu changes with the weather, the market, and whatever sweet idea arrives before sunrise.', menuLink: "Ask what's fresh today", productTag: 'Maisie pick', productOrder: 'Order this',
+    customEyebrow: 'Maisie custom cake studio', customTitle: <>Birthday cakes<br /><em>with a story.</em></>, customText: 'From the flavour to the tiniest detail on top, tell us about your moment and we will turn it into a cake that feels entirely yours.', customCta: 'Plan a custom cake', customNote: 'Please order at least 3 days ahead', customSteps: ['Choose size & flavour', 'Share your inspiration', 'Celebrate sweetly'], customBadge: 'Made for your moment',
+    storyEyebrow: 'Made with patience', storyTitle: site.about_title || fallbackSite.about_title, storyText: site.about_text || fallbackSite.about_text,
+    visitEyebrow: 'Come by for a while', visitTitle: <>Find us<br /><em>in the neighbourhood.</em></>, visitOpen: 'Open for good mornings', directions: 'Get directions', reserve: 'Reserve a box', footer: 'Made slowly, shared gladly.', footerOrder: 'WhatsApp us', languageLabel: 'Language'
+  }
 
   useEffect(() => {
-    document.title = 'Maisie — Small-batch bakery'
+    document.title = language === 'id' ? 'Maisie - Toko kue Jakarta' : 'Maisie - Small-batch bakery'
     document.querySelector('meta[name="robots"]')?.remove()
-  }, [])
+  }, [language])
 
   return <div className="public-shell">
     <header className="site-header">
       <a className="wordmark" href="#top" aria-label="Maisie home">MAISIE<span>.</span></a>
       <nav className={`site-nav ${mobileOpen ? 'is-open' : ''}`}>
-        <a href="#menu" onClick={() => setMobileOpen(false)}>The menu</a>
-        <a href="#story" onClick={() => setMobileOpen(false)}>Our story</a>
-        <a href="#visit" onClick={() => setMobileOpen(false)}>Visit us</a>
-        <a className="nav-order" href={waUrl} target="_blank" rel="noreferrer" onClick={() => setMobileOpen(false)}><MessageCircle size={16} /> Order a box</a>
+        <a href="#menu" onClick={() => setMobileOpen(false)}>{copy.navMenu}</a>
+        <a href="#custom-cakes" onClick={() => setMobileOpen(false)}>{copy.navCustom}</a>
+        <a href="#story" onClick={() => setMobileOpen(false)}>{copy.navStory}</a>
+        <a href="#visit" onClick={() => setMobileOpen(false)}>{copy.navVisit}</a>
+        <a className="nav-order" href={waUrl} target="_blank" rel="noreferrer" onClick={() => setMobileOpen(false)}><MessageCircle size={16} /> {copy.navOrder}</a>
       </nav>
+      <div className="header-tools"><span className="language-label">{copy.languageLabel}</span><div className="language-switcher" role="group" aria-label="Choose language"><button className={language === 'id' ? 'is-active' : ''} onClick={() => setLanguage('id')}>ID</button><span>/</span><button className={language === 'en' ? 'is-active' : ''} onClick={() => setLanguage('en')}>EN</button></div></div>
       <button className="icon-button mobile-menu" onClick={() => setMobileOpen((value) => !value)} aria-label="Toggle menu"><Menu size={21} /></button>
     </header>
 
     <main id="top">
       <section className="hero-section page-grid">
         <div className="hero-copy">
-          <p className="eyebrow"><Sparkles size={14} /> Small-batch, big-hearted</p>
-          <h1>{site.hero_headline || fallbackSite.hero_headline}</h1>
-          <p className="hero-subtext">{site.hero_subtext || fallbackSite.hero_subtext}</p>
+          <p className="eyebrow"><Sparkles size={14} /> {copy.heroEyebrow}</p>
+          <h1>{copy.heroHeadline}</h1>
+          <p className="hero-subtext">{copy.heroSubtext}</p>
           <div className="hero-actions">
-            <a className="button button-dark" href="#menu">See what’s baking <ArrowRight size={17} /></a>
-            <a className="text-link" href={waUrl} target="_blank" rel="noreferrer">Chat to order <ArrowRight size={15} /></a>
+            <a className="button button-dark" href="#menu">{copy.heroPrimary} <ArrowRight size={17} /></a>
+            <a className="text-link" href={waUrl} target="_blank" rel="noreferrer">{copy.heroSecondary} <ArrowRight size={15} /></a>
           </div>
         </div>
         <div className="hero-visual">
           <div className="hero-image" style={{ backgroundImage: `url(${heroImage})` }} aria-label="Fresh pastries from Maisie" role="img" />
-          <div className="hero-sticker">Baked<br /><em>today</em></div>
-          <div className="hero-caption"><span>01</span><span>Morning light, warm crumb</span></div>
+          <div className="hero-sticker">{copy.heroSticker}</div>
+          <div className="hero-caption"><span>01</span><span>{copy.heroCaption}</span></div>
         </div>
       </section>
 
-      <section className="marquee-band" aria-label="Maisie values"><div className="marquee-track"><span>GOOD THINGS TAKE TIME</span><i>✳</i><span>MADE BY HAND IN JAKARTA</span><i>✳</i><span>GOOD THINGS TAKE TIME</span><i>✳</i><span>MADE BY HAND IN JAKARTA</span></div></section>
+      <section className="marquee-band" aria-label="Maisie values"><div className="marquee-track">{[...copy.marquee, ...copy.marquee].map((item, index) => <React.Fragment key={`${item}-${index}`}><span>{item}</span><i>✦</i></React.Fragment>)}</div></section>
 
       <section className="menu-section page-grid" id="menu">
         <div className="section-intro">
-          <p className="eyebrow">A little something</p>
-          <h2>From the<br /><em>counter</em></h2>
-          <p>Our menu changes with the weather, the market, and whatever we feel like making at 5am.</p>
-          <a className="text-link" href={waUrl} target="_blank" rel="noreferrer">Ask what’s fresh today <ArrowRight size={15} /></a>
+          <p className="eyebrow">{copy.menuEyebrow}</p>
+          <h2>{copy.menuTitle}</h2>
+          <p>{copy.menuText}</p>
+          <a className="text-link" href={waUrl} target="_blank" rel="noreferrer">{copy.menuLink} <ArrowRight size={15} /></a>
         </div>
         <div className="product-grid">
-          {(loading ? fallbackProducts.slice(0, 3) : featured.length ? featured : menu.slice(0, 3)).map((product, index) => <ProductCard key={product.id || index} product={product} waUrl={createWhatsAppUrl(site.whatsapp_number, `Hi Maisie! I would like to order ${product.name}.`)} />)}
+          {(loading ? fallbackProducts.slice(0, 3) : featured.length ? featured : menu.slice(0, 3)).map((product, index) => <ProductCard key={product.id || index} product={product} copy={copy} waUrl={createWhatsAppUrl(site.whatsapp_number, language === 'id' ? `Halo Maisie! Saya ingin memesan ${product.name}.` : `Hi Maisie! I would like to order ${product.name}.`)} />)}
         </div>
+      </section>
+
+      <section className="custom-cake-section page-grid" id="custom-cakes">
+        <div className="custom-cake-visual"><img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1200&q=88" alt={language === 'id' ? 'Kue ulang tahun custom dengan hiasan buah' : 'Custom birthday cake decorated with fruit'} /><span className="custom-cake-stamp">{copy.customBadge}</span><span className="custom-cake-number">02 / 04</span></div>
+        <div className="custom-cake-copy"><p className="eyebrow"><Sparkles size={14} /> {copy.customEyebrow}</p><h2>{copy.customTitle}</h2><p>{copy.customText}</p><a className="button button-dark" href={customCakeUrl} target="_blank" rel="noreferrer">{copy.customCta} <ArrowRight size={17} /></a><p className="custom-cake-note">{copy.customNote}</p><div className="custom-cake-steps">{copy.customSteps.map((step, index) => <div className="custom-cake-step" key={step}><span>0{index + 1}</span><strong>{step}</strong></div>)}</div></div>
       </section>
 
       <section className="gallery-strip" aria-label="Inside Maisie">
@@ -97,39 +127,41 @@ function PublicSite() {
       <section className="story-section page-grid" id="story">
         <div className="story-image-wrap"><div className="story-image" style={{ backgroundImage: `url(${gallery[1]?.image_url || fallbackSite.hero_image_url})` }} /><span className="vertical-note">EST. 2021 · JAKARTA</span></div>
         <div className="story-copy">
-          <p className="eyebrow">The long way round</p>
-          <h2>{site.about_title || fallbackSite.about_title}</h2>
-          <p>{site.about_text || fallbackSite.about_text}</p>
+          <p className="eyebrow">{copy.storyEyebrow}</p>
+          <h2>{copy.storyTitle}</h2>
+          <p>{copy.storyText}</p>
           <div className="signature">m<span>.</span></div>
         </div>
       </section>
 
       <section className="visit-section page-grid" id="visit">
-        <div><p className="eyebrow">Come by for a while</p><h2>Find us<br /><em>in the neighbourhood.</em></h2></div>
+        <div><p className="eyebrow">{copy.visitEyebrow}</p><h2>{copy.visitTitle}</h2></div>
         <div className="visit-details">
-          <div className="detail-row"><MapPin size={19} /><div><strong>{site.address || fallbackSite.address}</strong><a className="text-link" href={site.maps_url || fallbackSite.maps_url} target="_blank" rel="noreferrer">Get directions <ArrowRight size={15} /></a></div></div>
-          <div className="detail-row"><CircleUserRound size={19} /><div><strong>Open for good mornings</strong><span>{formatHours(site.opening_hours || fallbackSite.opening_hours)}</span></div></div>
-          <a className="button button-outline" href={waUrl} target="_blank" rel="noreferrer"><MessageCircle size={17} /> Reserve a box</a>
+          <div className="detail-row"><MapPin size={19} /><div><strong>{site.address || fallbackSite.address}</strong><a className="text-link" href={site.maps_url || fallbackSite.maps_url} target="_blank" rel="noreferrer">{copy.directions} <ArrowRight size={15} /></a></div></div>
+          <div className="detail-row"><CircleUserRound size={19} /><div><strong>{copy.visitOpen}</strong><span>{formatHours(site.opening_hours || fallbackSite.opening_hours, language)}</span></div></div>
+          <a className="button button-outline" href={waUrl} target="_blank" rel="noreferrer"><MessageCircle size={17} /> {copy.reserve}</a>
         </div>
       </section>
     </main>
 
-    <footer className="site-footer"><a className="wordmark" href="#top">MAISIE<span>.</span></a><p>Made slowly, shared gladly.</p><div className="footer-links"><a href={site.instagram_url || fallbackSite.instagram_url} target="_blank" rel="noreferrer"><Instagram size={17} /> Instagram</a><a href={waUrl} target="_blank" rel="noreferrer"><MessageCircle size={17} /> WhatsApp</a></div></footer>
+    <footer className="site-footer"><a className="wordmark" href="#top">MAISIE<span>.</span></a><p>{copy.footer}</p><div className="footer-links"><a href={site.instagram_url || fallbackSite.instagram_url} target="_blank" rel="noreferrer"><Instagram size={17} /> Instagram</a><a href={waUrl} target="_blank" rel="noreferrer"><MessageCircle size={17} /> {copy.footerOrder}</a></div></footer>
   </div>
 }
 
-function ProductCard({ product, waUrl }) {
+function ProductCard({ product, waUrl, copy }) {
   return <article className="product-card">
-    <div className="product-photo"><img src={product.image_url} alt={product.name} /><span className="product-number">0{(product.sort_order || 1)}</span>{product.is_featured && <span className="product-tag">Maisie pick</span>}</div>
+    <div className="product-photo"><img src={product.image_url} alt={product.name} /><span className="product-number">0{(product.sort_order || 1)}</span>{product.is_featured && <span className="product-tag">{copy.productTag}</span>}</div>
     <div className="product-meta"><div><h3>{product.name}</h3><p>{product.description}</p></div><strong>{money(product.price)}</strong></div>
-    <a href={waUrl} target="_blank" rel="noreferrer" className="card-order">Order this <ArrowRight size={15} /></a>
+    <a href={waUrl} target="_blank" rel="noreferrer" className="card-order">{copy.productOrder} <ArrowRight size={15} /></a>
   </article>
 }
 
-function formatHours(hours) {
-  if (!hours) return 'Tue–Sun · 08:00–16:00'
+function formatHours(hours, language = 'en') {
+  if (!hours) return language === 'id' ? 'Sel-Min · 08:00-16:00' : 'Tue-Sun · 08:00-16:00'
   if (typeof hours === 'string') return hours
-  return Object.entries(hours).map(([day, value]) => `${day} ${typeof value === 'string' ? value : value?.open ? `${value.open}–${value.close}` : 'Closed'}`).join(' · ')
+  const dayNames = language === 'id' ? { monday: 'Sen', tuesday: 'Sel', wednesday: 'Rab', thursday: 'Kam', friday: 'Jum', saturday: 'Sab', sunday: 'Min' } : { monday: 'Mon', tuesday: 'Tue', wednesday: 'Wed', thursday: 'Thu', friday: 'Fri', saturday: 'Sat', sunday: 'Sun' }
+  const closed = language === 'id' ? 'Tutup' : 'Closed'
+  return Object.entries(hours).map(([day, value]) => `${dayNames[day] || day} ${typeof value === 'string' ? value : value?.open ? `${value.open}-${value.close}` : closed}`).join(' · ')
 }
 
 function AdminRoute() {
