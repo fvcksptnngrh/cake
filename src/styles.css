@@ -1,6 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap');
 
-:root { --paper: #f6f1e8; --paper-deep: #ebe2d4; --ink: #20241e; --ink-soft: #60655c; --olive: #526248; --olive-dark: #35432e; --coral: #d97055; --line: rgba(32,36,30,.15); --white: #fffcf6; --shadow: 0 18px 45px rgba(42,38,26,.11); font-family: 'DM Sans', sans-serif; color: var(--ink); background: var(--paper); font-synthesis: none; }
+:root { --paper: #fffaf4; --paper-deep: #f4e4dd; --ink: #3e2d2d; --ink-soft: #766264; --olive: #7d8068; --olive-dark: #62574f; --coral: #d88482; --sun: #f1cd73; --line: rgba(62,45,45,.16); --white: #fffdf8; --shadow: 0 18px 45px rgba(107,66,63,.12); font-family: 'DM Sans', sans-serif; color: var(--ink); background: var(--paper); font-synthesis: none; }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body { margin: 0; min-width: 320px; background: var(--paper); }
@@ -97,38 +97,49 @@ h1 em, h2 em { font-style: italic; color: var(--coral); }
  .gallery-card-actions { display: flex; gap: 2px; }
  .gallery-card-actions button:hover { color: var(--ink); }
 /* Celebration atelier: a warmer, more expressive public storefront */
-.public-shell { background: #f7f0e6; }
+.public-shell { background: var(--paper); position: relative; }
+.public-shell::before { content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 20; opacity: .1; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E"); mix-blend-mode: multiply; }
 .site-header { gap: 24px; }
 .site-nav { margin-left: auto; }
-.header-tools { display: flex; align-items: center; gap: 9px; color: rgba(255,252,246,.76); font-size: 9px; text-transform: uppercase; letter-spacing: .14em; font-weight: 700; }
+.mobile-menu { color: var(--ink); }
+.site-header .wordmark, .site-header .site-nav { color: var(--ink); }
+.header-tools { display: flex; align-items: center; gap: 9px; color: rgba(62,45,45,.7); font-size: 9px; text-transform: uppercase; letter-spacing: .14em; font-weight: 700; }
 .language-switcher { display: flex; align-items: center; gap: 4px; font-size: 11px; letter-spacing: .08em; }
-.language-switcher button { border: 0; padding: 2px 3px; background: transparent; color: rgba(255,252,246,.58); font-size: 11px; font-weight: 700; letter-spacing: .08em; }
-.language-switcher button.is-active { color: var(--white); border-bottom: 1px solid var(--coral); }
-.language-switcher span { color: rgba(255,252,246,.4); }
-.hero-section { position: relative; overflow: hidden; background: #27463b; }
-.hero-section::before { content: '✦'; position: absolute; right: 48%; top: 16%; color: rgba(255,196,113,.72); font-size: 22px; transform: rotate(18deg); }
-.hero-section::after { content: ''; position: absolute; right: -170px; bottom: -245px; width: 450px; height: 450px; border: 1px solid rgba(255,252,246,.17); border-radius: 50%; pointer-events: none; }
+.language-switcher button { border: 0; padding: 2px 3px; background: transparent; color: rgba(62,45,45,.48); font-size: 11px; font-weight: 700; letter-spacing: .08em; }
+.language-switcher button.is-active { color: var(--ink); border-bottom: 1px solid var(--coral); }
+.language-switcher span { color: rgba(62,45,45,.35); }
+.hero-section { position: relative; overflow: hidden; background: #e9aeb0; color: var(--ink); }
+.hero-section::before { content: '✦'; position: absolute; right: 48%; top: 16%; color: var(--sun); font-size: 22px; transform: rotate(18deg); }
+.hero-section::after { content: ''; position: absolute; right: -170px; bottom: -245px; width: 450px; height: 450px; border: 1px solid rgba(62,45,45,.18); border-radius: 50%; pointer-events: none; }
 .hero-copy { position: relative; z-index: 1; }
-.hero-copy::after { content: 'BIRTHDAY  ·  WEDDING  ·  JUST BECAUSE'; display: block; margin-top: 52px; color: rgba(255,252,246,.45); font-size: 9px; letter-spacing: .18em; }
+.hero-copy::before { content: ''; position: absolute; width: 230px; height: 112px; left: -46px; top: 98px; background: rgba(241,205,115,.42); border-radius: 61% 39% 57% 43%; transform: rotate(-13deg); filter: blur(7px); z-index: -1; }
+.hero-copy::after { content: 'BIRTHDAY  ·  WEDDING  ·  JUST BECAUSE'; display: block; margin-top: 52px; color: rgba(62,45,45,.55); font-size: 9px; letter-spacing: .18em; }
 .hero-section h1 { max-width: 520px; font-size: clamp(70px, 8vw, 124px); }
-.hero-image { border-radius: 48% 48% 5px 5px; clip-path: none; border: 10px solid rgba(255,252,246,.14); background-clip: padding-box; }
-.hero-visual::before { content: ''; position: absolute; width: 42px; height: 42px; right: 10%; top: -20px; background: var(--coral); transform: rotate(14deg); z-index: 2; clip-path: polygon(50% 0, 61% 37%, 100% 50%, 61% 63%, 50% 100%, 39% 63%, 0 50%, 39% 37%); }
-.hero-sticker { background: #efb75e; color: var(--ink); box-shadow: 8px 12px 0 rgba(32,36,30,.12); }
-.marquee-band { background: #d85e4d; }
-.menu-section { background: #f7f0e6; position: relative; }
+.hero-subtext { color: rgba(62,45,45,.74); }
+.hero-image { border-radius: 48% 48% 5px 5px; clip-path: none; border: 10px solid rgba(255,253,248,.42); background-clip: padding-box; transform: rotate(1.2deg); }
+.hero-visual::before { content: ''; position: absolute; width: 42px; height: 42px; right: 10%; top: -20px; background: var(--sun); transform: rotate(14deg); z-index: 2; clip-path: polygon(50% 0, 61% 37%, 100% 50%, 61% 63%, 50% 100%, 39% 63%, 0 50%, 39% 37%); }
+.hero-sticker { background: var(--sun); color: var(--ink); box-shadow: 8px 12px 0 rgba(62,45,45,.12); }
+.marquee-band { background: var(--coral); }
+.menu-section { background: var(--paper); position: relative; }
 .menu-section::before { content: 'BAKED FRESH'; position: absolute; right: clamp(22px, 8vw, 122px); top: 75px; color: rgba(82,98,72,.25); font-size: 9px; letter-spacing: .24em; font-weight: 700; }
-.product-card { position: relative; }
+.product-card { position: relative; transition: transform .28s ease; }
+.product-card:nth-child(1) { transform: rotate(-.75deg); }
+.product-card:nth-child(2) { transform: rotate(1.1deg); }
+.product-card:nth-child(3) { transform: rotate(-.45deg); }
+.product-card:hover { transform: translateY(-7px) rotate(0deg); }
 .product-photo { border-radius: 48% 48% 3px 3px; }
 .product-card:nth-child(1) .product-photo { border-radius: 4px 4px 42% 42%; }
 .product-card:nth-child(2) .product-photo { border-radius: 44% 44% 4px 4px; }
 .product-card:nth-child(3) .product-photo { border-radius: 4px 4px 44% 44%; }
-.product-tag { background: #efb75e; color: var(--ink); }
-.custom-cake-section { position: relative; display: grid; grid-template-columns: 1.06fr .94fr; gap: clamp(55px, 9vw, 145px); align-items: center; padding-top: 150px; padding-bottom: 160px; background: #e7d4c2; }
+.product-tag { background: var(--sun); color: var(--ink); }
+.custom-cake-section { position: relative; display: grid; grid-template-columns: 1.06fr .94fr; gap: clamp(55px, 9vw, 145px); align-items: center; padding-top: 150px; padding-bottom: 160px; background: #f4d4d2; overflow: hidden; }
+.custom-cake-section::after { content: ''; position: absolute; z-index: 0; width: 300px; height: 180px; right: -90px; bottom: -55px; background: rgba(241,205,115,.4); border-radius: 58% 42% 62% 38%; transform: rotate(-18deg); filter: blur(8px); pointer-events: none; }
+.custom-cake-section > * { position: relative; z-index: 1; }
 .custom-cake-section::before { content: '02'; position: absolute; top: 92px; left: clamp(22px, 8vw, 122px); color: rgba(82,98,72,.28); font-family: 'Fraunces', serif; font-size: 14px; }
 .custom-cake-visual { position: relative; padding: 0 28px 28px 0; }
 .custom-cake-visual::before { content: ''; position: absolute; inset: 28px 0 0 28px; border: 1px solid var(--coral); z-index: 0; }
-.custom-cake-visual img { position: relative; z-index: 1; width: 100%; aspect-ratio: 1.04; object-fit: cover; filter: saturate(.9); }
-.custom-cake-stamp { position: absolute; z-index: 2; right: -23px; top: 35px; width: 116px; height: 116px; display: grid; place-content: center; padding: 22px; border-radius: 50%; background: var(--olive); color: var(--white); text-align: center; font-family: 'Fraunces', serif; font-size: 16px; line-height: 1; transform: rotate(9deg); }
+.custom-cake-visual img { position: relative; z-index: 1; width: 100%; aspect-ratio: 1.04; object-fit: cover; filter: saturate(.9); transform: rotate(-1deg); }
+.custom-cake-stamp { position: absolute; z-index: 2; right: -23px; top: 35px; width: 116px; height: 116px; display: grid; place-content: center; padding: 22px; border-radius: 50%; background: var(--sun); color: var(--ink); text-align: center; font-family: 'Fraunces', serif; font-size: 16px; line-height: 1; transform: rotate(9deg); }
 .custom-cake-number { position: absolute; z-index: 2; left: 18px; bottom: 12px; padding: 7px 9px; background: var(--white); color: var(--ink); font-size: 10px; font-weight: 700; letter-spacing: .14em; }
 .custom-cake-copy { max-width: 500px; }
 .custom-cake-copy .eyebrow { color: var(--olive); }
@@ -139,9 +150,10 @@ h1 em, h2 em { font-style: italic; color: var(--coral); }
 .custom-cake-step { display: flex; align-items: center; gap: 14px; color: var(--ink); font-size: 12px; }
 .custom-cake-step span { color: var(--coral); font-family: 'Fraunces', serif; font-size: 18px; font-style: italic; }
 .custom-cake-step strong { font-weight: 600; }
-.story-section { background: #f7f0e6; }
-.visit-section { background: #d7e0d0; }
-.site-footer { background: #27463b; }
+.story-section { background: var(--paper); }
+.story-image { border-radius: 48% 3px 42% 5px; transform: rotate(-1deg); }
+.visit-section { background: #fff0c9; }
+.site-footer { background: var(--olive-dark); }
 @media (max-width: 680px) {
   .header-tools { position: absolute; right: 57px; top: 25px; }
   .language-label { display: none; }
